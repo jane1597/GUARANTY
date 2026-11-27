@@ -1,0 +1,55 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '[6.0.24,6.2)'
+}
+
+version = "1.1.0"
+group = 'com.guaranteeddrops'
+
+base {
+    archivesName = 'guaranteeddrops'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        url = 'https://cursemaven.com'
+        content { includeGroup 'curse.maven' }
+    }
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.4'
+}
+
+// Flat repo: all files in one folder. Java files are compiled from here, and every file whose name
+// contains "__" goes into the jar with "__" turned into "/" (META-INF__mods.toml -> META-INF/mods.toml).
+sourceSets {
+    main {
+        java {
+            srcDirs = ['.']
+            include '*.java'
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+jar {
+    from('.') {
+        include '*__*'
+        include 'pack.mcmeta'
+        eachFile { details -> details.path = details.name.replace('__', '/') }
+        includeEmptyDirs = false
+    }
+}
+
+jar.finalizedBy('reobfJar')

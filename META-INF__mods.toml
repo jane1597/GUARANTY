@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="guaranteeddrops"
+version="1.1.0"
+displayName="Guaranteed Drops"
+description='''
+Mobs always drop their rare drops, including modded mobs (wither skeletons always drop their skull, and so on). The list is editable in config/guaranteeddrops-common.toml.
+'''
+
+[[dependencies.guaranteeddrops]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.guaranteeddrops]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"
